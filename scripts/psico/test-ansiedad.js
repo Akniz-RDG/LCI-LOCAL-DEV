@@ -220,13 +220,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   });
 
-  mostrarHistorial();
-});
+  document.getElementById("borrar-historial-btn").addEventListener("click", () => {
+    if (confirm("¿Estás seguro de que quieres borrar todo el historial de ansiedad?")) {
+      localStorage.removeItem("historialAnsiedad");
+      alert("Historial eliminado con éxito.");
+      mostrarHistorial();
+    }
+  });
 
-document.getElementById("borrar-historial-btn").addEventListener("click", () => {
-  if (confirm("¿Estás seguro de que quieres borrar todo el historial de ansiedad?")) {
-    localStorage.removeItem("historialAnsiedad");
-    alert("Historial eliminado con éxito.");
-    mostrarHistorial(); // para actualizar la vista
-  }
+  mostrarHistorial();
 });
