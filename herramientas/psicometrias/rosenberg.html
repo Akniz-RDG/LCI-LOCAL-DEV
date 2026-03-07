@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala de Autoestima de Rosenberg</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header class="hero-header">
+        <img src="../../assets/img/insi1.jpg" alt="LCI Insight Logo" class="hero-logo" />
+    </header>
+
+    <main>
+        <div style="margin-bottom: 1rem;">
+            <a href="../psicometrias.html" class="btn" style="text-decoration: none;">
+                🔙 Volver a los demás tests
+            </a>
+        </div>
+        <section class="smart-section">
+            <h2>🧠 Escala de Autoestima de Rosenberg</h2>
+            <p>Esta escala tiene como objetivo evaluar el sentimiento de satisfacción que la persona tiene consigo
+                misma.</p>
+            <p>Por favor, indica tu grado de acuerdo o desacuerdo con las siguientes afirmaciones.</p>
+
+            <form id="form-rosenberg">
+                <div style="overflow-x: auto;">
+                    <table class="poms-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Muy de acuerdo</th>
+                                <th>De acuerdo</th>
+                                <th>En desacuerdo</th>
+                                <th>Muy en desacuerdo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rosenberg-items">
+                            <!-- Preguntas generadas por JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <br>
+                <button type="submit" class="btn">Enviar respuestas</button>
+                <button type="button" class="btn" id="reiniciar-btn">🔄 Reiniciar test</button>
+            </form>
+        </section>
+
+        <section class="smart-section">
+            <h3>📊 Resultado gráfico</h3>
+            <div style="max-width: 400px; margin: 0 auto;">
+                <canvas id="resultadoChart" width="400" height="400"></canvas>
+            </div>
+            <p id="puntaje-total" style="text-align: center; font-size: 1.5rem; font-weight: bold; margin-top: 1rem;">
+            </p>
+        </section>
+
+        <section class="smart-section">
+            <h3>🧾 Interpretación</h3>
+            <p id="explicacion"></p>
+        </section>
+
+        <section class="smart-section">
+            <h3>📂 Historial de tests realizados</h3>
+            <button id="borrar-historial-btn" class="test-button">🗑️ Borrar historial de test</button>
+            <div id="historial-tests" style="margin-top: 1rem;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>LCI Insight #GO LATAM </p>
+    </footer>
+
+    <script src="../../scripts/psico/rosenberg.js"></script>
+</body>
+
+</html>

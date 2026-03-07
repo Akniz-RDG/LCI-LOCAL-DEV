@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Calidad de Sueño de Pittsburgh (PSQI)</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .psqi-question {
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .psqi-question label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #cbd5e1;
+        }
+
+        .psqi-question input[type="time"],
+        .psqi-question input[type="number"],
+        .psqi-question select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .psqi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .psqi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .poms-table th {
+            text-align: left;
+        }
+
+        .poms-table td {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero-header">
+        <img src="../../assets/img/insi1.jpg" alt="LCI Insight Logo" class="hero-logo" />
+    </header>
+
+    <main>
+        <div style="margin-bottom: 1rem;">
+            <a href="../psicometrias.html" class="btn" style="text-decoration: none;">
+                🔙 Volver a los demás tests
+            </a>
+        </div>
+        <section class="smart-section">
+            <h2>🧠 Índice de Calidad de Sueño de Pittsburgh (PSQI)</h2>
+            <p>Las siguientes preguntas se refieren a sus hábitos de sueño durante <strong>el último mes</strong>. Sus
+                respuestas deben indicar lo que ocurrió en la mayoría de los días y noches de este último mes.</p>
+            <p style="color: #ffad33"><strong>⚠️ Importante:</strong> Responda a todas las preguntas.</p>
+
+            <form id="form-psqi">
+
+                <div class="psqi-grid">
+                    <div class="psqi-question">
+                        <label for="q1">1. Durante el último mes, ¿cuál ha sido, generalmente, su hora de
+                            acostarse?</label>
+                        <input type="time" id="q1" name="q1" required>
+                    </div>
+
+                    <div class="psqi-question">
+                        <label for="q2">2. Durante el último mes, ¿cuánto tardó generalmente en dormirse cada noche? (en
+                            minutos)</label>
+                        <input type="number" id="q2" name="q2" min="0" required>
+                    </div>
+
+                    <div class="psqi-question">
+                        <label for="q3">3. Durante el último mes, ¿a qué hora se ha levantado habitualmente por la
+                            mañana?</label>
+                        <input type="time" id="q3" name="q3" required>
+                    </div>
+
+                    <div class="psqi-question">
+                        <label for="q4">4. Durante el último mes, ¿cuántas horas calcula que habrá dormido
+                            verdaderamente cada noche?</label>
+                        <input type="number" id="q4" name="q4" min="0" step="0.5" required>
+                    </div>
+                </div>
+
+                <div class="psqi-question">
+                    <label>5. Durante el último mes, ¿cuántas veces ha tenido problemas para dormir a causa
+                        de...</label>
+                    <div style="overflow-x: auto;">
+                        <table class="poms-table">
+                            <thead>
+                                <tr>
+                                    <th>Motivo</th>
+                                    <th>Ninguna vez</th>
+                                    <th>Menos de una vez a la semana</th>
+                                    <th>Una o dos veces a la semana</th>
+                                    <th>Tres o más veces a la semana</th>
+                                </tr>
+                            </thead>
+                            <tbody id="psqi-q5-items">
+                                <!-- Generado por JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="psqi-question">
+                    <label for="q6">6. Durante el último mes, ¿cómo calificaría en general la calidad de su
+                        sueño?</label>
+                    <select id="q6" name="q6" required>
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="0">Muy buena</option>
+                        <option value="1">Bastante buena</option>
+                        <option value="2">Bastante mala</option>
+                        <option value="3">Muy mala</option>
+                    </select>
+                </div>
+
+                <div class="psqi-question">
+                    <label for="q7">7. Durante el último mes, ¿cuántas veces ha tomado medicinas (recetadas o por cuenta
+                        propia) para dormir?</label>
+                    <select id="q7" name="q7" required>
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="0">Ninguna vez</option>
+                        <option value="1">Menos de una vez a la semana</option>
+                        <option value="2">Una o dos veces a la semana</option>
+                        <option value="3">Tres o más veces a la semana</option>
+                    </select>
+                </div>
+
+                <div class="psqi-question">
+                    <label for="q8">8. Durante el último mes, ¿cuántas veces ha sentido somnolencia mientras conducía,
+                        comía o desarrollaba alguna otra actividad social?</label>
+                    <select id="q8" name="q8" required>
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="0">Ninguna vez</option>
+                        <option value="1">Menos de una vez a la semana</option>
+                        <option value="2">Una o dos veces a la semana</option>
+                        <option value="3">Tres o más veces a la semana</option>
+                    </select>
+                </div>
+
+                <div class="psqi-question">
+                    <label for="q9">9. Durante el último mes, ¿ha representado para usted un problema el tener
+                        entusiasmo para hacer las cosas?</label>
+                    <select id="q9" name="q9" required>
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="0">Ningún problema</option>
+                        <option value="1">Un problema leve</option>
+                        <option value="2">Un problema</option>
+                        <option value="3">Un problema muy grave</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Enviar respuestas</button>
+                <button type="button" class="btn" id="reiniciar-btn">🔄 Reiniciar test</button>
+            </form>
+        </section>
+
+        <section class="smart-section">
+            <h3>📊 Resultado gráfico</h3>
+            <div style="max-width: 400px; margin: 0 auto;">
+                <canvas id="resultadoChart" width="400" height="400"></canvas>
+            </div>
+            <p id="puntaje-total" style="text-align: center; font-size: 1.5rem; font-weight: bold; margin-top: 1rem;">
+            </p>
+        </section>
+
+        <section class="smart-section">
+            <h3>🧾 Interpretación</h3>
+            <p id="explicacion"></p>
+        </section>
+
+        <section class="smart-section">
+            <h3>📂 Historial de tests realizados</h3>
+            <button id="borrar-historial-btn" class="test-button">🗑️ Borrar historial de test</button>
+            <div id="historial-tests" style="margin-top: 1rem;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>LCI Insight #GO LATAM </p>
+    </footer>
+
+    <script src="../../scripts/psico/psqi.js"></script>
+</body>
+
+</html>

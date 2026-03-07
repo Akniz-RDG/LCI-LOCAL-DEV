@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Bienestar de la OMS (WHO-5)</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header class="hero-header">
+        <img src="../../assets/img/insi1.jpg" alt="LCI Insight Logo" class="hero-logo" />
+    </header>
+
+    <main>
+        <div style="margin-bottom: 1rem;">
+            <a href="../psicometrias.html" class="btn" style="text-decoration: none;">
+                🔙 Volver a los demás tests
+            </a>
+        </div>
+        <section class="smart-section">
+            <h2>🧠 Índice de Bienestar (WHO-5)</h2>
+            <p>El WHO-5 es un cuestionario breve diseñado por la Organización Mundial de la Salud que mide de forma
+                eficaz el nivel de bienestar emocional general.</p>
+            <p>Por favor, indica qué tan ciertas han sido para ti las siguientes afirmaciones durante las
+                <strong>últimas 2 semanas</strong>.</p>
+
+            <form id="form-who5">
+                <div style="overflow-x: auto;">
+                    <table class="poms-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Todo el tiempo</th>
+                                <th>La mayor parte del tiempo</th>
+                                <th>Más de la mitad del tiempo</th>
+                                <th>Menos de la mitad del tiempo</th>
+                                <th>De vez en cuando</th>
+                                <th>Nunca</th>
+                            </tr>
+                        </thead>
+                        <tbody id="who5-items">
+                            <!-- Preguntas generadas por JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <br>
+                <button type="submit" class="btn">Enviar respuestas</button>
+                <button type="button" class="btn" id="reiniciar-btn">🔄 Reiniciar test</button>
+            </form>
+        </section>
+
+        <section class="smart-section">
+            <h3>📊 Resultado gráfico</h3>
+            <div style="max-width: 400px; margin: 0 auto;">
+                <canvas id="resultadoChart" width="400" height="400"></canvas>
+            </div>
+            <p id="puntaje-total" style="text-align: center; font-size: 1.5rem; font-weight: bold; margin-top: 1rem;">
+            </p>
+        </section>
+
+        <section class="smart-section">
+            <h3>🧾 Interpretación</h3>
+            <p id="explicacion"></p>
+        </section>
+
+        <section class="smart-section">
+            <h3>📂 Historial de tests realizados</h3>
+            <button id="borrar-historial-btn" class="test-button">🗑️ Borrar historial de test</button>
+            <div id="historial-tests" style="margin-top: 1rem;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>LCI Insight #GO LATAM </p>
+    </footer>
+
+    <script src="../../scripts/psico/who-5.js"></script>
+</body>
+
+</html>
